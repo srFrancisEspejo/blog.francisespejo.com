@@ -8,7 +8,7 @@ Dir.chdir("_site") do
     abort "Missing #{file}" unless File.file?(file) && File.size?(file)
   end
 
-  pages = Dir.glob("**/*.html").to_h { |file| [file, File.read(file)] }
+  pages = Dir.glob("**/*.html").to_h { |file| [file, File.read(file, encoding: "UTF-8")] }
   pages.each do |file, html|
     abort "Expected one h1 in #{file}" unless html.scan(/<h1\b/).size == 1
     abort "Missing canonical in #{file}" unless html.include?('rel="canonical"')
