@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="reading">
+<div class="meta"><a href="/">Inicio</a> / <a href="/categorias/#{{ page.categories.first | slugify }}">{{ page.categories.first }}</a></div>
+<h1>{{ page.title | escape }}</h1>
+<p>Francis Espejo · {{ page.date | date: "%d/%m/%Y" }} · {{ content | strip_html | number_of_words | divided_by: 220.0 | ceil }} min{% if page.example %} · Artículo de ejemplo{% endif %}</p>
+{% if page.cover %}<img src="{{ page.cover }}" width="1200" height="630" alt="{{ page.alt | escape }}">{% endif %}
+<nav id="toc" aria-label="Índice" hidden><strong>En este artículo</strong></nav>
+<div id="body">{{ content }}</div>
+{% for tag in page.tags %}<a class="tag" href="/etiquetas/#{{ tag | slugify }}">#{{ tag }}</a>{% endfor %}
+{% assign count = 0 %}
+{% for other in site.posts %}
+  {% if other.url == page.url %}{% continue %}{% endif %}
+  {% for tag in page.tags %}
+    {% if other.tags contains tag %}
+      {% if count == 0 %}<h2>Artículos relacionados</h2>{% endif %}
+      <a class="entry" href="{{ other.url }}">{{ other.title | escape }}</a>
+      {% assign count = count | plus: 1 %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% if count == 3 %}{% break %}{% endif %}
+{% endfor %}
+</article>

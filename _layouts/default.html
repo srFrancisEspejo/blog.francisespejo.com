@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include head.html %}
+<link rel="preload" href="/assets/space.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/blog.css">
+<script defer src="/assets/blog.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><div class="wrap bar">
+<a class="brand" translate="no" href="/"><img src="/assets/f.svg" width="38" height="38" alt="">Francis Espejo</a>
+<nav aria-label="Principal">
+<a href="/">Inicio</a><a href="/categorias/">Categorías</a><a href="/etiquetas/">Etiquetas</a><a href="/archivo/">Archivo</a><a href="/sobre-mi/">Sobre mí</a>
+</nav>
+<button id="search" aria-label="Buscar artículos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div class="notranslate" translate="no"><button id="activate" aria-label="Seleccionar idioma">ES ⌄</button><span id="languages"></span></div>
+</div></header>
+<main id="main" class="wrap">{{ content }}</main>
+<footer><div class="wrap bar">
+<a href="https://francisespejo.com/">FrancisEspejo.com ↗</a>
+<a href="https://github.com/srFrancisEspejo">GitHub</a>
+<a href="https://www.linkedin.com/in/francisespejo/">LinkedIn</a>
+<a href="https://x.com/SrFrancisEspejo">X</a>
+<a href="/rss.xml">RSS</a>
+<button id="privacy">Traducción y privacidad</button>
+</div></footer>
+<dialog id="finder"><form method="dialog"><button>Cerrar</button></form>
+<label for="query">Buscar artículos</label>
+<input id="query" type="search" autofocus placeholder="Linux, Bash…">
+<div id="results" aria-live="polite">
+{% for post in site.posts %}<a href="{{ post.url }}" data-index="{{ post.content | strip_html | normalize_whitespace | escape }} {{ post.tags | join: ' ' | escape }} {{ post.categories | join: ' ' | escape }}">{{ post.title | escape }}</a>{% endfor %}
+<p hidden>Sin resultados. Prueba otro término.</p>
+</div></dialog>
+<dialog id="notice"><h2>Traducción automática</h2>
+<p>Al activar GTranslate, tu navegador contactará con servicios externos que pueden recibir tu IP y el texto de la página y utilizar cookies para recordar el idioma. La traducción puede contener errores.</p>
+<a href="https://gtranslate.io/privacy-policy">Privacidad de GTranslate ↗</a>
+<form method="dialog"><button>Cancelar</button><button id="off">Volver al español</button><button id="on">Activar traductor</button></form></dialog>
+</body></html>

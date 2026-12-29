@@ -1,0 +1,37 @@
+{% assign canonical = page.url | absolute_url %}
+{% assign description = page.description | default: site.description %}
+{% assign image = page.cover | default: '/assets/blog.jpg' | absolute_url %}
+{% capture heading %}{{ page.title }} | Francis Espejo{% endcapture %}
+<title>{{ heading | escape }}</title>
+<meta name="description" content="{{ description | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="icon" href="/assets/f.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/rss.xml">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ heading | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ image }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@SrFrancisEspejo">
+<meta name="twitter:image" content="{{ image }}">
+<meta name="twitter:title" content="{{ heading | escape }}">
+<meta name="twitter:description" content="{{ description | escape }}">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Person","@id":"https://francisespejo.com/#person","name":"Francis Espejo","alternateName":"Francisco Espejo","url":"https://francisespejo.com/","sameAs":["https://github.com/srFrancisEspejo","https://www.linkedin.com/in/francisespejo/","https://x.com/SrFrancisEspejo"]},
+    {"@type":"Blog","@id":"{{ site.url }}/#blog","name":"{{ site.title }}","url":"{{ site.url }}/","inLanguage":"es","author":{"@id":"https://francisespejo.com/#person"}}
+    {% if page.layout == 'post' %},
+    {"@type":"BlogPosting","headline":{{ page.title | jsonify }},"url":"{{ canonical }}","mainEntityOfPage":"{{ canonical }}","image":"{{ image }}","description":{{ description | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","inLanguage":"es","author":{"@id":"https://francisespejo.com/#person"},"isPartOf":{"@id":"{{ site.url }}/#blog"}}
+    {% endif %}
+    {% unless page.url == '/' %},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":"{{ canonical }}"}]}
+    {% endunless %}
+  ]
+}
+</script>

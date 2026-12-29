@@ -1,0 +1,91 @@
+@font-face {
+  font-family: Space;
+  src: url(space.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --red: #ff4658;
+  --line: #29292e;
+  --gray: #b6b6bf;
+  background: #09090b;
+  color: #f7f7fa;
+  font: 16px/1.6 Space, system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3 { margin: 0 }
+body { display: flex; flex-direction: column; min-height: 100vh }
+main { flex: 1; padding-bottom: 5rem }
+.wrap { width: min(1110px, 91%); margin: auto }
+a { color: inherit; text-decoration: none; transition: color .18s }
+a:hover, button:hover, [aria-current], h1 span, .terminal span, .meta a, .reading a:not(.tag), dialog a { color: var(--red) }
+:focus-visible { outline: 2px solid white; outline-offset: 4px }
+.skip { position: absolute; top: -10rem; background: black; padding: 1rem; z-index: 1 }
+.skip:focus { top: 0 }
+header { border-bottom: 1px solid var(--line) }
+.bar, .brand, header nav { display: flex; align-items: center }
+.bar { gap: 1.4rem; padding: 1.2rem 0; color: var(--gray); font-size: .94rem }
+.brand { gap: .55rem; margin-right: auto; font-size: 1.25rem; font-weight: 700; color: white; letter-spacing: -.04em }
+header nav { gap: 1.75rem }
+button, select, input { color: inherit; font: inherit; cursor: pointer; background: transparent; border: 0; padding: .5rem 0 }
+button svg { display: block }
+.bar > div.notranslate { border-left: 1px solid var(--line); padding-left: 1rem }
+#languages select { max-width: 7rem; background: #101013; color: white }
+.hero { position: relative; isolation: isolate; padding: clamp(4rem,7vw,6rem) 0; border-bottom: 1px solid var(--line) }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(wave.webp) right center / 74% auto no-repeat; mask-image: linear-gradient(90deg, transparent 26%, black 57%) }
+.kicker, .meta { font: 600 .79rem/1.6 ui-monospace, monospace; color: var(--gray) }
+.kicker { text-transform: uppercase; letter-spacing: .16em; color: var(--red) }
+.kicker::before { content: ""; display: inline-block; width: 2rem; height: 2px; margin-right: .8rem; vertical-align: middle; background: currentColor }
+h1, h2, h3 { letter-spacing: -.04em; line-height: 1.13; text-wrap: balance }
+.hero h1 { font-size: clamp(2.4rem,6.6vw,5.6rem); margin: .7rem 0; letter-spacing: -.065em }
+.hero p { margin: 0; font-size: clamp(1rem,2vw,1.35rem); color: #ceced4 }
+.section { margin: 2.5rem 0 1.6rem; font-size: 1.65rem }
+.card { display: grid; grid-template-columns: 39% 1fr; gap: 4%; align-items: center; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line) }
+img { max-width: 100%; height: auto }
+.card img, .terminal, .reading img { border-radius: 12px; border: 1px solid var(--line) }
+.terminal { aspect-ratio: 1200/630; background: radial-gradient(ellipse at bottom right,#421119,transparent 65%),#121216; padding: 15% 11%; font: 600 clamp(1rem,2.2vw,2rem)/1.55 monospace }
+h3 { font-size: clamp(1.45rem,2.5vw,2rem); margin-top: .65rem }
+.card p { color: var(--gray); margin: .85rem 0 }
+.tag { display: inline-block; background: #19191e; padding: .28rem .65rem; border-radius: 5px; font-size: .85rem; margin: .22rem .25rem .22rem 0; color: #d3d3db }
+footer { border-top: 1px solid var(--line) }
+footer .bar { flex-wrap: wrap }
+footer a:first-child { margin-right: auto }
+.reading { max-width: 750px; margin: 4rem auto 0; overflow-wrap: anywhere; font-size: 1.12rem }
+.reading h1 { font-size: clamp(2rem,4vw,3.35rem); margin: 1rem 0 1.5rem }
+.reading h2 { margin: 2.5rem 0 1rem; scroll-margin-top: 2rem }
+.reading p, .reading li { color: #d1d1da; line-height: 1.8 }
+.entry, #toc a, #results a:not([hidden]) { display: block; padding: .65rem 0 }
+.entry { border-bottom: 1px solid var(--line) }
+small { color: var(--gray); margin-right: 1rem }
+#toc, blockquote { margin: 2rem 0; background: #121216; border-left: 3px solid var(--red); padding: 1rem 1.4rem }
+#toc a { padding: .2rem 0; font-size: 1rem }
+pre, code { font: .9rem/1.7 monospace; background: #18181e; border-radius: .4rem }
+pre { overflow: auto; padding: 1rem; clear: both }
+.copy { color: #eee; background: #292930; padding: .3rem .8rem; border-radius: .4rem; font-size: .85rem }
+.highlight .s, .highlight .s1, .highlight .s2 { color: #a4e7c0 }
+.highlight .nb, .highlight .k { color: #ff8394 }
+.highlight .nv, .highlight .na { color: #89cdff }
+.highlight .c, .highlight .c1 { color: #aaaab6 }
+dialog { background: #131317; color: white; border: 1px solid #444; width: min(92vw,540px); padding: 1.6rem; border-radius: 14px }
+dialog::backdrop { background: #000c }
+dialog form { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-end }
+dialog input { width: 100%; border-bottom: 1px solid #777; cursor: text }
+#on { color: var(--red) }
+@media(max-width: 850px) {
+  .bar { flex-wrap: wrap; gap: .8rem; padding: .9rem 0 }
+  header nav { order: 4; width: 100%; justify-content: space-between; gap: .45rem; flex-wrap: wrap; font-size: clamp(.78rem, 3vw, .95rem) }
+  .hero::before { background-size: cover; opacity: .48 }
+  .card { grid-template-columns: 1fr; gap: 1.2rem }
+  .terminal { font-size: 5vw }
+  .brand { font-size: 1rem; gap: .2rem }
+  .bar > div.notranslate { padding-left: .55rem }
+  #languages select { max-width: 5rem }
+  .reading { margin-top: 2rem }
+  footer a:first-child { width: 100% }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero { animation: enter .45s ease-out }
+  @keyframes enter { from { opacity: .4; transform: translateY(6px) } }
+}
+@media(prefers-reduced-motion:reduce) { a { transition: none } }

@@ -1,0 +1,21 @@
+title: Blog de Francis Espejo
+author: Francis Espejo
+url: https://blog.francisespejo.com
+description: Guías prácticas de Francis Espejo sobre ciberseguridad, administración de sistemas Linux, programación y automatización.
+lang: es
+timezone: Europe/Madrid
+permalink: /articulos/:title/
+plugins: [jekyll-sitemap]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+include: [_redirects, _headers]
+exclude: [docs, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, wrangler.jsonc, check.rb, node_modules]

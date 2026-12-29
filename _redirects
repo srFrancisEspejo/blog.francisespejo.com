@@ -1,0 +1,6 @@
+/sitemap-index.xml /sitemap.xml 301
+/en/* /:splat 301
+/fr/* /:splat 301
+/de/* /:splat 301
+/it/* /:splat 301
+/pt/* /:splat 301
